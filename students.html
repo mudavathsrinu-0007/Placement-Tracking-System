@@ -1,0 +1,121 @@
+<!-- PRO VERSION STUDENTS MODULE UI -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Students | Placement ERP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI,Arial;
+    background:linear-gradient(120deg,#050b1e,#0b1430);
+    color:white;
+}
+.sidebar{
+    width:240px;
+    height:100vh;
+    background:#050814;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+}
+.sidebar h2{color:#00e5ff;text-align:center;}
+.sidebar a{
+    display:block;color:#ccc;text-decoration:none;padding:12px;margin:6px 0;border-radius:6px;
+}
+.sidebar a:hover,.sidebar a.active{background:#00e5ff;color:black;}
+
+.main{margin-left:260px;padding:25px;}
+
+.top{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;
+}
+.search{
+    padding:10px 15px;border-radius:8px;border:none;outline:none;width:250px;
+}
+.btn{
+    background:#00e5ff;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;cursor:pointer;
+}
+
+.stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px;
+}
+.stat{
+    background:linear-gradient(135deg,#0e1a3a,#091027);padding:15px;border-radius:12px;
+}
+.stat h3{color:#00e5ff;margin:0;font-size:16px;}
+.stat p{font-size:22px;margin-top:8px;}
+
+.panel{
+    background:#08122c;padding:20px;border-radius:14px;
+}
+.panel h3{color:#00e5ff;margin-bottom:15px;}
+
+.table{width:100%;border-collapse:collapse;}
+.table th,.table td{padding:12px;border-bottom:1px solid #1c2c5c;text-align:left;}
+
+.badge{padding:6px 12px;border-radius:20px;font-size:12px;}
+.green{background:#00c853;color:black;}
+.red{background:#ff5252;color:white;}
+.blue{background:#00e5ff;color:black;}
+
+.footer-note{
+    text-align:center;margin-top:15px;color:#aaa;font-size:13px;
+}
+
+@media(max-width:900px){
+.stats{grid-template-columns:repeat(2,1fr);}    
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<h2>Placement ERP</h2>
+<a href="dashboard.html">Dashboard</a>
+<a href="students.html" class="active">Students</a>
+<a href="companies.html">Companies</a>
+<a href="drives.html">Drives</a>
+<a href="placements.html">Placements</a>
+<a href="reports.html">Reports</a>
+<a href="auth/login.html">Logout</a>
+</div>
+
+<div class="main">
+
+<div class="top">
+<h1>Student Management</h1>
+<div>
+<input class="search" placeholder="Search student...">
+<button class="btn">+ Add Student</button>
+</div>
+</div>
+
+<!-- MINI STATS -->
+<div class="stats">
+<div class="stat"><h3>Total Students</h3><p>1240</p></div>
+<div class="stat"><h3>Eligible</h3><p>860</p></div>
+<div class="stat"><h3>Placed</h3><p>620</p></div>
+<div class="stat"><h3>Not Placed</h3><p>620</p></div>
+</div>
+
+<!-- TABLE -->
+<div class="panel">
+<h3>Student List (Preview Mode)</h3>
+<table class="table">
+<tr><th>ID</th><th>Name</th><th>Branch</th><th>CGPA</th><th>Skills</th><th>Status</th></tr>
+<tr><td>1</td><td>Rahul</td><td>CSE</td><td>8.5</td><td>Java, Spring</td><td><span class="badge green">Placed</span></td></tr>
+<tr><td>2</td><td>Anita</td><td>ECE</td><td>7.9</td><td>Python, ML</td><td><span class="badge blue">Eligible</span></td></tr>
+<tr><td>3</td><td>Suresh</td><td>IT</td><td>6.8</td><td>HTML, CSS, JS</td><td><span class="badge red">Not Eligible</span></td></tr>
+<tr><td>4</td><td>Kiran</td><td>CSE</td><td>9.1</td><td>DSA, Java</td><td><span class="badge green">Placed</span></td></tr>
+<tr><td>5</td><td>Meena</td><td>EEE</td><td>7.2</td><td>SQL, Python</td><td><span class="badge blue">Eligible</span></td></tr>
+</table>
+
+<div class="footer-note">Showing 5 students only (Preview Mode) • Full list will load from backend</div>
+</div>
+
+</div>
+</body>
+</html>

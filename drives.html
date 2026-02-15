@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Drives | Placement Tracking System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:linear-gradient(135deg,#050b1f,#0b1636);color:#fff;display:flex;min-height:100vh}
+
+.sidebar{width:240px;background:linear-gradient(180deg,#020617,#050b2e);padding:25px;box-shadow:5px 0 20px rgba(0,0,0,.5)}
+.sidebar h2{color:#38bdf8;text-align:center;margin-bottom:30px}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;padding:12px 10px;border-radius:8px;margin:6px 0;transition:.3s}
+.sidebar a:hover,.sidebar a.active{background:#38bdf8;color:#020617;font-weight:600}
+
+.main{flex:1;padding:30px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.header h1{color:#38bdf8}
+.actions{display:flex;gap:15px}
+.search{padding:10px 14px;border-radius:8px;border:none;outline:none;width:250px}
+.add-btn{background:#38bdf8;color:#020617;border:none;padding:10px 16px;border-radius:8px;font-weight:600;cursor:pointer}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:25px}
+.card{background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border-radius:14px;padding:20px;box-shadow:0 0 25px rgba(0,0,0,.4)}
+.card h3{color:#38bdf8;font-size:15px;margin-bottom:8px}
+.card p{font-size:24px;font-weight:700}
+
+.table-box{background:rgba(255,255,255,0.04);backdrop-filter:blur(12px);border-radius:16px;padding:20px;box-shadow:0 0 30px rgba(0,0,0,.5)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px;text-align:left}
+th{color:#38bdf8;border-bottom:1px solid rgba(255,255,255,.2)}
+tr{border-bottom:1px solid rgba(255,255,255,.1)}
+tr:hover{background:rgba(56,189,248,.08)}
+
+.badge{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.upcoming{background:#38bdf8;color:#020617}
+.ongoing{background:#22c55e;color:#022c22}
+.completed{background:#a855f7;color:#fff}
+
+.action-btn{color:#38bdf8;cursor:pointer;font-weight:600}
+
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center}
+.modal-box{background:#020617;padding:25px;border-radius:16px;width:450px;box-shadow:0 0 30px rgba(0,0,0,.7)}
+.modal-box h2{color:#38bdf8;margin-bottom:15px}
+.modal-box input,.modal-box select{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:none;outline:none}
+.modal-box button{margin-top:10px;padding:10px;border:none;border-radius:8px;font-weight:600;cursor:pointer}
+.save{background:#38bdf8;color:#020617;width:100%}
+.close{background:#ef4444;color:#fff;width:100%;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<h2>PlacementSys</h2>
+<a href="dashboard.html">Dashboard</a>
+<a href="students.html">Students</a>
+<a href="companies.html">Companies</a>
+<a href="drives.html" class="active">Drives</a>
+<a href="placements.html">Placements</a>
+<a href="reports.html">Reports</a>
+<a href="../auth/login.html">Logout</a>
+</div>
+
+<div class="main">
+<div class="header">
+<h1>Placement Drives</h1>
+<div class="actions">
+<input class="search" placeholder="Search drive...">
+<button class="add-btn" onclick="openModal()">+ Create Drive</button>
+</div>
+</div>
+
+<div class="stats">
+<div class="card"><h3>Total Drives</h3><p>15</p></div>
+<div class="card"><h3>Upcoming</h3><p>6</p></div>
+<div class="card"><h3>Ongoing</h3><p>4</p></div>
+<div class="card"><h3>Completed</h3><p>5</p></div>
+</div>
+
+<div class="table-box">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>Company</th><th>Role</th><th>Eligibility</th><th>Date</th><th>Applied</th><th>Status</th><th>Actions</th>
+</tr>
+</thead>
+<tbody id="driveTable">
+<tr>
+<td>1</td><td>TCS</td><td>Software Engineer</td><td>CGPA ≥ 7.0</td><td>12-03-2026</td><td>320</td><td><span class="badge upcoming">Upcoming</span></td><td class="action-btn">View</td>
+</tr>
+<tr>
+<td>2</td><td>Infosys</td><td>System Engineer</td><td>CGPA ≥ 6.5</td><td>18-03-2026</td><td>280</td><td><span class="badge ongoing">Ongoing</span></td><td class="action-btn">View</td>
+</tr>
+<tr>
+<td>3</td><td>Wipro</td><td>Full Stack Dev</td><td>CGPA ≥ 7.5</td><td>25-02-2026</td><td>210</td><td><span class="badge completed">Completed</span></td><td class="action-btn">View</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<h2>Create Placement Drive</h2>
+<input id="company" placeholder="Company Name">
+<input id="role" placeholder="Job Role">
+<input id="eligibility" placeholder="Eligibility (e.g CGPA ≥ 7.0)">
+<input id="date" type="date">
+<input id="applied" placeholder="Applied Students Count">
+<select id="status">
+<option value="Upcoming">Upcoming</option>
+<option value="Ongoing">Ongoing</option>
+<option value="Completed">Completed</option>
+</select>
+<button class="save" onclick="addDrive()">Create Drive</button>
+<button class="close" onclick="closeModal()">Close</button>
+</div>
+</div>
+
+<script>
+let id=4;
+function openModal(){document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+
+function addDrive(){
+let company=document.getElementById('company').value;
+let role=document.getElementById('role').value;
+let eligibility=document.getElementById('eligibility').value;
+let date=document.getElementById('date').value;
+let applied=document.getElementById('applied').value;
+let status=document.getElementById('status').value;
+if(!company||!role||!eligibility||!date||!applied){alert('Fill all fields');return}
+
+let badgeClass = status==='Upcoming'?'upcoming':status==='Ongoing'?'ongoing':'completed';
+let table=document.getElementById('driveTable');
+let row=document.createElement('tr');
+row.innerHTML=`<td>${id++}</td><td>${company}</td><td>${role}</td><td>${eligibility}</td><td>${date}</td><td>${applied}</td><td><span class="badge ${badgeClass}">${status}</span></td><td class="action-btn">View</td>`;
+table.appendChild(row);
+closeModal();
+}
+</script>
+
+</body>
+</html>

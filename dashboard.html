@@ -1,0 +1,246 @@
+<!-- ROLE BASED DASHBOARD (SINGLE FILE SYSTEM - PRO VERSION) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Placement ERP | Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+background:linear-gradient(120deg,#050b1e,#0b1430);
+color:white;
+display:flex;
+}
+
+/* Sidebar */
+.sidebar{
+width:250px;
+height:100vh;
+background:linear-gradient(180deg,#050814,#020617);
+position:fixed;
+left:0;top:0;
+padding:20px;
+box-shadow:5px 0 20px rgba(0,0,0,0.6);
+}
+
+.sidebar h2{
+color:#38bdf8;
+text-align:center;
+margin-bottom:30px;
+letter-spacing:1px;
+}
+
+.sidebar a{
+display:flex;
+align-items:center;
+gap:10px;
+color:#cbd5e1;
+text-decoration:none;
+padding:12px 14px;
+margin:8px 0;
+border-radius:10px;
+transition:.3s;
+font-weight:500;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+background:linear-gradient(135deg,#38bdf8,#22d3ee);
+color:#020617;
+font-weight:600;
+}
+
+/* Main */
+.main{
+margin-left:250px;
+padding:30px;
+width:100%;
+}
+
+/* Header */
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.header h1{
+font-size:26px;
+color:#38bdf8;
+}
+
+.profile{
+background:rgba(255,255,255,0.08);
+padding:8px 14px;
+border-radius:20px;
+font-size:13px;
+}
+
+/* Grid Cards */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:18px;
+}
+
+/* Card */
+.card{
+background:linear-gradient(135deg,#0e1a3a,#091027);
+padding:22px;
+border-radius:16px;
+box-shadow:0 0 25px rgba(0,0,0,.4);
+transition:.3s;
+cursor:pointer;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.card:hover{
+transform:translateY(-6px) scale(1.01);
+box-shadow:0 0 35px rgba(56,189,248,.35);
+}
+
+.card h3{
+color:#38bdf8;
+margin-bottom:8px;
+font-size:16px;
+}
+
+.card p{
+font-size:13px;
+color:#cbd5e1;
+line-height:1.6;
+}
+
+/* Role Containers */
+.role-section{display:none;}
+
+.footer{
+margin-top:30px;
+text-align:center;
+font-size:12px;
+color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h2>Placement ERP</h2>
+
+<a href="dashboard.html" class="active">🏠 Dashboard</a>
+<a href="students.html">🎓 Students</a>
+<a href="companies.html">🏢 Companies</a>
+<a href="drives.html">📢 Drives</a>
+<a href="placements.html">🎯 Placements</a>
+<a href="reports.html">📊 Reports</a>
+<a href="login.html" onclick="logout()">🚪 Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="header">
+<h1 id="roleTitle">Dashboard</h1>
+<div class="profile" id="profileTag">User</div>
+</div>
+
+<!-- ================= ADMIN ================= -->
+<div id="adminView" class="role-section">
+<div class="grid">
+<div class="card"><h3>📊 System Analytics</h3><p>View platform performance, users, drives, placements.</p></div>
+<div class="card"><h3>👥 User Management</h3><p>Manage students, faculty, recruiters and admins.</p></div>
+<div class="card"><h3>🏢 Company Control</h3><p>Approve companies and recruiters.</p></div>
+<div class="card"><h3>📢 Drive Management</h3><p>Create, control and monitor drives.</p></div>
+<div class="card"><h3>🎯 Placement Reports</h3><p>Track real-time placement analytics.</p></div>
+<div class="card"><h3>⚙ System Settings</h3><p>Roles, permissions, access control.</p></div>
+</div>
+</div>
+
+<!-- ================= STUDENT ================= -->
+<div id="studentView" class="role-section">
+<div class="grid">
+<div class="card"><h3>👤 My Profile</h3><p>View & update personal, academic and skill profile.</p></div>
+<div class="card"><h3>📄 My Applications</h3><p>Track applied companies and status.</p></div>
+<div class="card"><h3>🏢 Eligible Drives</h3><p>View drives you are eligible for.</p></div>
+<div class="card"><h3>🎯 Placement Status</h3><p>Selected / Shortlisted / Pending.</p></div>
+<div class="card"><h3>🗓 Interviews</h3><p>Interview schedules and updates.</p></div>
+<div class="card"><h3>📚 Skill Tracker</h3><p>Training, certifications, progress.</p></div>
+</div>
+</div>
+
+<!-- ================= FACULTY ================= -->
+<div id="facultyView" class="role-section">
+<div class="grid">
+<div class="card"><h3>👥 Student Tracking</h3><p>Monitor student performance & progress.</p></div>
+<div class="card"><h3>📋 Eligibility Control</h3><p>Set eligibility criteria.</p></div>
+<div class="card"><h3>📢 Drive Allocation</h3><p>Assign students to drives.</p></div>
+<div class="card"><h3>📊 Placement Monitoring</h3><p>Department-wise placement stats.</p></div>
+<div class="card"><h3>📑 Reports</h3><p>Generate reports for management.</p></div>
+</div>
+</div>
+
+<!-- ================= RECRUITER ================= -->
+<div id="recruiterView" class="role-section">
+<div class="grid">
+<div class="card"><h3>➕ Add Job Role</h3><p>Create job roles.</p></div>
+<div class="card"><h3>📢 Post Drive</h3><p>Schedule campus drives.</p></div>
+<div class="card"><h3>📄 View Applicants</h3><p>See applied students.</p></div>
+<div class="card"><h3>🗓 Interview Panel</h3><p>Schedule interviews.</p></div>
+<div class="card"><h3>✅ Results Update</h3><p>Shortlist / Select candidates.</p></div>
+</div>
+</div>
+
+<div class="footer">Placement ERP System • Role Based Secure Platform</div>
+
+</div>
+
+<script>
+const role = localStorage.getItem("role");
+
+function hideAll(){
+document.querySelectorAll('.role-section').forEach(div=>div.style.display='none');
+}
+
+hideAll();
+
+if(!role){
+window.location.href="login.html";
+}
+
+document.getElementById("profileTag").innerText = role.toUpperCase();
+
+if(role==="admin"){
+document.getElementById("adminView").style.display="block";
+document.getElementById("roleTitle").innerText="Admin Dashboard";
+}
+
+if(role==="student"){
+document.getElementById("studentView").style.display="block";
+document.getElementById("roleTitle").innerText="Student Dashboard";
+}
+
+if(role==="faculty"){
+document.getElementById("facultyView").style.display="block";
+document.getElementById("roleTitle").innerText="Faculty Dashboard";
+}
+
+if(role==="recruiter"){
+document.getElementById("recruiterView").style.display="block";
+document.getElementById("roleTitle").innerText="Recruiter Dashboard";
+}
+
+function logout(){
+localStorage.removeItem("role");
+}
+</script>
+
+</body>
+</html>
